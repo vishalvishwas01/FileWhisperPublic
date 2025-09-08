@@ -135,6 +135,7 @@ const Login = () => {
             </div>
           </div>
         </div>
+       <div className="text-white text-[12px] mt-5">© 2025 FileWhisper. Licensed under the GNU AGPL v3.</div> 
       </div>
       <ToastContainer />
     </div>

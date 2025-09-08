@@ -255,6 +255,9 @@ function Home() {
             </motion.div>
           )}
         </div>
+      <div className="text-white ">
+      © 2025 FileWhisper. Licensed under the GNU AGPL v3.
+      </div>
       </div>
       <ToastContainer />
     </div>
