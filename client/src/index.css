@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+body, html {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+
+}
+
+*{
+    overflow-x: hidden;
+}
+
+
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-start infinite;
+}
