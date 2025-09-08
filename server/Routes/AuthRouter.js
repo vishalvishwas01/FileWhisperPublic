@@ -11,7 +11,7 @@ Router.get('/google/callback',
   async (req, res) => {
     try {
       const { token, name, email } = req.user;
-      res.redirect(`https://file-whisper.vercel.app/oauth-success?token=${token}&name=${name}&email=${email}`);
+      res.redirect(`https://www.filewhisper.gleeze.com/oauth-success?token=${token}&name=${name}&email=${email}`);
     } catch (err) {
       console.error("OAuth callback error:", err);
       res.redirect('/login');
