@@ -8,12 +8,16 @@ Router.get('/google', passport.authenticate('google', { scope: ['profile', 'emai
 
 Router.get('/google/callback',
   passport.authenticate('google', { session: false, failureRedirect: '/login' }),
-  (req, res) => {
-    const { token, name, email } = req.user;
-    res.redirect(`https://file-whisper.vercel.app//oauth-success?token=${token}&name=${name}&email=${email}`);
+  async (req, res) => {
+    try {
+      const { token, name, email } = req.user;
+      res.redirect(`https://file-whisper.vercel.app/oauth-success?token=${token}&name=${name}&email=${email}`);
+    } catch (err) {
+      console.error("OAuth callback error:", err);
+      res.redirect('/login');
+    }
   }
 );
-
 
 
 Router.post('/signup', signupValidation, signup);

@@ -15,7 +15,7 @@ passport.use(new GoogleStrategy({
     user = new UserModel({
       name: profile.displayName,
       email,
-      password: '', // optional or placeholder
+      password: '',
     });
     await user.save();
   }
