@@ -72,7 +72,7 @@ const Login = () => {
         </h2>
         {/* Form */}
         <div className="flex flex-col w-full gap-4">
-          <div className="w-full flex flex-col gap-3">
+          <div className="w-full flex flex-col gap-3 p-1">
             {/* <label htmlFor='email'>email</label> */}
             <input
               placeholder="Email"

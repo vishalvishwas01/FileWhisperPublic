@@ -72,7 +72,7 @@ const Signup = () => {
           </h2>
           {/* Form */}
           <div className="flex flex-col w-full gap-4">
-            <div className="w-full flex flex-col gap-3">
+            <div className="w-full flex flex-col gap-3 p-1">
               {/* <label htmlFor='email'>email</label> */}
               <input
                 placeholder="Name"
@@ -118,15 +118,6 @@ const Signup = () => {
                 className="w-full bg-white/10 text-white font-medium px-5 py-3 rounded-full shadow hover:bg-white/20 transition mb-3 text-sm"
               >
                 Sign up
-              </button>
-              {/* Google Sign In */}
-              <button className="w-full flex items-center justify-center gap-2 bg-gradient-to-b from-[#232526] to-[#2d2e30] rounded-full px-5 py-3 font-medium text-white shadow hover:brightness-110 transition mb-2 text-sm">
-                <img
-                  src="https://www.svgrepo.com/show/475656/google-color.svg"
-                  alt="Google"
-                  className="w-5 h-5"
-                />
-                Continue with Google
               </button>
               <div className="w-full text-center mt-2">
                 <span className="text-xs text-gray-400">
