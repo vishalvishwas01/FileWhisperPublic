@@ -46,7 +46,7 @@ function Home() {
     setUploadProgress(0); // new state for progress
 
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "http://localhost:8000/file/upload", true);
+    xhr.open("POST", "https://filewhisper.onrender.com/file/upload", true);
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) {
@@ -81,7 +81,7 @@ function Home() {
 
   const handleDeleteFile = async () => {
     try {
-      const response = await fetch("http://localhost:8000/file/delete", {
+      const response = await fetch("https://filewhisper.onrender.com/file/delete", {
         method: "DELETE",
       });
       const result = await response.json();
@@ -102,7 +102,7 @@ function Home() {
 
     setIsLoading(true);
     try {
-      const response = await fetch("http://localhost:8000/chat", {
+      const response = await fetch("https://filewhisper.onrender.com/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: chatInput }),
@@ -139,7 +139,7 @@ function Home() {
     setLoggedInUser(name);
 
     // Fetch file status for this user
-    fetch(`http://localhost:8000/file/status/${name}`)
+    fetch(`https://filewhisper.onrender.com/file/status/${name}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
