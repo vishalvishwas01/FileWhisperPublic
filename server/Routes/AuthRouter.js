@@ -1,7 +1,20 @@
 const { signupValidation, loginValidation } = require('../Middleware/AuthValidation');
 const { signup, login } = require('../Controllers/AuthController');
+const passport = require('../Controllers/passport');
+
 
 const Router = require('express').Router();
+Router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
+
+Router.get('/google/callback',
+  passport.authenticate('google', { session: false, failureRedirect: '/login' }),
+  (req, res) => {
+    const { token, name, email } = req.user;
+    res.redirect(`http://localhost:5173/oauth-success?token=${token}&name=${name}&email=${email}`);
+  }
+);
+
+
 
 Router.post('/signup', signupValidation, signup);
 Router.post('/login', loginValidation, login);
