@@ -4,6 +4,8 @@ import { handleError, handleSucess } from "../utils/utils";
 import { motion } from "framer-motion";
 import { ToastContainer } from "react-toastify";
 import formatResponse from "../utils/formatResponse";
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
 
 function Home() {
   const [loggedInUser, setLoggedInUser] = useState("");
@@ -46,7 +48,7 @@ function Home() {
     setUploadProgress(0); // new state for progress
 
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "https://filewhisper.onrender.com/file/upload", true);
+    xhr.open("POST", "http://localhost:8000/file/upload", true);
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) {
@@ -81,7 +83,7 @@ function Home() {
 
   const handleDeleteFile = async () => {
     try {
-      const response = await fetch("https://filewhisper.onrender.com/file/delete", {
+      const response = await fetch("http://localhost:8000/file/delete", {
         method: "DELETE",
       });
       const result = await response.json();
@@ -102,7 +104,7 @@ function Home() {
 
     setIsLoading(true);
     try {
-      const response = await fetch("https://filewhisper.onrender.com/chat", {
+      const response = await fetch("http://localhost:8000/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: chatInput }),
@@ -139,7 +141,7 @@ function Home() {
     setLoggedInUser(name);
 
     // Fetch file status for this user
-    fetch(`https://filewhisper.onrender.com/file/status/${name}`)
+    fetch(`http://localhost:8000/file/status/${name}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -185,7 +187,7 @@ function Home() {
                 type="file"
                 accept=".pdf,.docx"
                 onChange={handleFileUpload}
-                className="block cursor-pointer w-full text-sm text-gray-700"
+                className="block cursor-pointer w-auto text-sm text-gray-700 rounded-lg bg-gray-300 px-2"
               />
               {uploading && (
                 <div className="mt-2 w-full">
@@ -241,7 +243,7 @@ function Home() {
           >
             {isLoading ? "Thinking..." : "Ask"}
           </button>
-          {chatResponse && (
+          {isLoading ? (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -249,10 +251,22 @@ function Home() {
               className="mt-4 p-4 bg-gray-300 rounded shadow"
             >
               <h3 className="font-semibold text-gray-700 mb-2">AI Response:</h3>
-              <div className="text-gray-800 whitespace-pre-line">
-                {formatResponse(chatResponse)}
-              </div>
+              <Skeleton count={5} />
             </motion.div>
+          ) : (
+            chatResponse && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="mt-4 p-4 bg-gray-300 rounded shadow"
+              >
+                <h3 className="font-semibold text-gray-700 mb-2">AI Response:</h3>
+                <div className="text-gray-800 whitespace-pre-line">
+                  {formatResponse(chatResponse)}
+                </div>
+              </motion.div>
+            )
           )}
         </div>
       <div className="text-white ">

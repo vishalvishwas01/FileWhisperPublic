@@ -28,7 +28,7 @@ const Login = () => {
     }
 
     try {
-      const url = "https://filewhisper.onrender.com/auth/login";
+      const url = "http://localhost:8000/auth/login";
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -73,7 +73,6 @@ const Login = () => {
         {/* Form */}
         <div className="flex flex-col w-full gap-4">
           <div className="w-full flex flex-col gap-3 p-1">
-            {/* <label htmlFor='email'>email</label> */}
             <input
               placeholder="Email"
               type="email"
@@ -83,7 +82,6 @@ const Login = () => {
               onChange={handleChange}
             />
 
-            {/* <label htmlFor='password'>password</label> */}
             <input
               placeholder="Password"
               type="password"
@@ -111,7 +109,7 @@ const Login = () => {
             </button>
             {/* Google Sign In */}
             <a
-              href="https://filewhisper.onrender.com/auth/google"
+              href="http://localhost:8000/auth/google"
               className="w-full flex items-center justify-center gap-2 bg-gradient-to-b from-[#232526] to-[#2d2e30] rounded-full px-5 py-3 font-medium text-white shadow hover:brightness-110 transition mb-2 text-sm"
             >
               <img

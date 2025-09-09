@@ -11,7 +11,7 @@ Router.get('/google/callback',
   async (req, res) => {
     try {
       const { token, name, email } = req.user;
-      res.redirect(`https://www.filewhisper.gleeze.com/oauth-success?token=${token}&name=${name}&email=${email}`);
+      res.redirect(`http://localhost:5173/oauth-success?token=${token}&name=${name}&email=${email}`);
     } catch (err) {
       console.error("OAuth callback error:", err);
       res.redirect('/login');

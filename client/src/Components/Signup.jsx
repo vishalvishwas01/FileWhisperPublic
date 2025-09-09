@@ -29,7 +29,7 @@ const Signup = () => {
     }
 
     try {
-      const url = "https://filewhisper.onrender.com/auth/signup";
+      const url = "http://localhost:8000/auth/signup";
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -93,7 +93,6 @@ const Signup = () => {
                 onChange={handleChange}
               />
 
-              {/* <label htmlFor='password'>password</label> */}
               <input
                 placeholder="Password"
                 type="password"
@@ -107,9 +106,7 @@ const Signup = () => {
                 className="w-full px-5 py-3 rounded-xl bg-white/10 text-white placeholder-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"
                 onChange={handleChange}
               />
-              {/* {error && (
-              <div className="text-sm text-red-400 text-left">{error}</div>
-            )} */}
+ 
             </div>
             <hr className="opacity-10" />
             <div>
